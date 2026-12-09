@@ -10,19 +10,28 @@ const helper = require('./test_helper')
 
 const api = supertest(app)
 let authToken = ''
+let otherUserToken = ''
 let rootUser = null
 
 beforeEach(async () => {
   await Blog.deleteMany({})
   await User.deleteMany({})
 
-  const passwordHash = await bcrypt.hash('secret123', 10)
+  const rootPasswordHash = await bcrypt.hash('secret123', 10)
   const user = new User({
     username: 'root',
     name: 'Superuser',
-    passwordHash,
+    passwordHash: rootPasswordHash,
   })
   rootUser = await user.save()
+
+  const otherPasswordHash = await bcrypt.hash('othersecret123', 10)
+  const otherUser = new User({
+    username: 'otheruser',
+    name: 'Other User',
+    passwordHash: otherPasswordHash,
+  })
+  await otherUser.save()
 
   const blogsWithUser = helper.initialBlogs.map((blog) => ({
     ...blog,
@@ -30,12 +39,17 @@ beforeEach(async () => {
   }))
   await Blog.insertMany(blogsWithUser)
 
-  const loginResponse = await api
+  const rootLogin = await api
     .post('/api/login')
     .send({ username: 'root', password: 'secret123' })
     .expect(200)
+  authToken = rootLogin.body.token
 
-  authToken = loginResponse.body.token
+  const otherLogin = await api
+    .post('/api/login')
+    .send({ username: 'otheruser', password: 'othersecret123' })
+    .expect(200)
+  otherUserToken = otherLogin.body.token
 })
 
 describe('when there are initially some blogs saved', () => {
@@ -203,6 +217,23 @@ describe('deletion of a blog', () => {
 
     const blogsAtEnd = await helper.blogsInDb()
     assert.strictEqual(blogsAtEnd.length, helper.initialBlogs.length)
+  })
+
+  test('fails with status code 401 if user is not the creator', async () => {
+    const blogsAtStart = await helper.blogsInDb()
+    const blogCreatedByRoot = blogsAtStart[0]
+
+    const result = await api
+      .delete(`/api/blogs/${blogCreatedByRoot.id}`)
+      .set('Authorization', `Bearer ${otherUserToken}`)
+      .expect(401)
+      .expect('Content-Type', /application\/json/)
+
+    assert.ok(result.body.error.includes('only the creator can delete a blog'))
+
+    const blogsAtEnd = await helper.blogsInDb()
+    assert.strictEqual(blogsAtEnd.length, helper.initialBlogs.length)
+    assert.ok(blogsAtEnd.some((b) => b.id === blogCreatedByRoot.id))
   })
 
   test('succeeds with status code 204 if id and token are valid', async () => {
