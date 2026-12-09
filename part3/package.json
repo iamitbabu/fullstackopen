@@ -1,25 +1,30 @@
-﻿{
-    "name":  "part3",
-    "version":  "1.0.0",
-    "description":  "",
-    "main":  "index.js",
-    "scripts":  {
-                    "test":  "echo \"Error: no test specified\" \u0026\u0026 exit 1",
-                    "dev":  "nodemon index.js",
-                    "start":  "node index.js"
-                },
-    "keywords":  [
-
-                 ],
-    "author":  "",
-    "license":  "ISC",
-    "type":  "commonjs",
-    "dependencies":  {
-                         "dotenv":  "^18.0.10",
-                         "express":  "^5.3.0",
-                         "mongoose":  "^9.13.3"
-                     },
-    "devDependencies":  {
-                            "nodemon":  "^3.1.14"
-                        }
+{
+    "name": "part3",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "dev": "nodemon index.js",
+        "start": "node index.js"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "dependencies": {
+        "cors": "^2.8.6",
+        "dotenv": "^18.0.10",
+        "express": "^5.3.0",
+        "mongoose": "^9.13.3",
+        "morgan": "^1.12.1"
+    },
+    "devDependencies": {
+        "@eslint-react/eslint-plugin": "^5.30.8",
+        "@eslint/js": "^10.0.1",
+        "eslint": "^10.16.0",
+        "globals": "^17.15.0",
+        "nodemon": "^3.1.14",
+        "typescript-eslint": "^8.75.0"
+    }
 }
