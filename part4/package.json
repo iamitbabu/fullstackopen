@@ -1,0 +1,28 @@
+{
+    "name": "part4",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "start": "node index.js",
+        "dev": "node --watch index.js",
+        "test": "cross-env NODE_ENV=test node --test",
+        "lint": "eslint ."
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "dependencies": {
+        "dotenv": "^18.0.10",
+        "express": "^5.3.0",
+        "mongoose": "^9.13.3"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "cross-env": "^10.1.0",
+        "eslint": "^10.16.0",
+        "globals": "^17.15.0",
+        "supertest": "^7.3.2"
+    }
+}
